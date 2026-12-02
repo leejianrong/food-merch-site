@@ -32,5 +32,5 @@ fly secrets set DATABASE_URL='postgresql://...' -a pengfashion   # once
 fly deploy
 ```
 
-`fly.toml` keeps one machine running in `sin`. The only secret is `DATABASE_URL`;
+`fly.toml` scales to zero when idle in `sin` (first request after a quiet spell takes ~1-3 s to wake the machine; set `min_machines_running = 1` before a launch). The only secret is `DATABASE_URL`;
 the browser never sees any credential.
